@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<title>Retiros entre sucursales</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16232b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:wght@700&family=Carlito:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191f);--ink:light-dark(#16232b,#eef3f5);--soft:light-dark(#4b5f6b,#a9bac4);--card:light-dark(#eef1f2,#1b2932);--line:light-dark(#b9c4ca,#3c505c);--steel:light-dark(#2c4a5e,#9cc3da);--amber:#e08e2a;--field:light-dark(#fff,#10191f);--bad:light-dark(#a32a1c,#ff9d8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Calibri,Carlito,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Cambria,Caladea,serif;line-height:1.1}
+.w{max-width:1140px;margin:auto;padding-inline:16px}
+button,select,input{font:inherit;color:inherit;min-height:46px;border-radius:6px;border:1px solid var(--line);background:var(--field);padding:8px 14px}
+button{cursor:pointer;font-weight:700}input,select{width:100%}
+.main{background:var(--amber);border-color:var(--amber);color:#16232b}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+label{display:block;font-weight:700}label>input,label>select{font-weight:400;margin-top:4px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#16232b;color:#fff;padding-block:20px 0}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+.top h1{font-size:34px}.quien{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:end;flex:0 1 440px}.quien #usr{display:block;margin-bottom:4px}.quien #salir{background:#2c4a5e;border-color:#2c4a5e;color:#fff}.top select:disabled{opacity:1;background:#d5dde1}.top select{background:#fff;color:#16232b;font-weight:700}
+nav{display:flex;margin-top:18px;gap:4px}
+nav button{flex:1;max-width:220px;background:#2c4a5e;border:0;border-radius:6px 6px 0 0;color:#fff;padding-inline:8px}
+nav button[aria-current=page]{background:var(--bg);color:var(--ink)}
+.n{display:inline-block;background:var(--amber);color:#16232b;border-radius:12px;padding:0 8px;margin-left:4px}
+</style>
+<style>
+#login{min-height:100dvh;display:grid;place-items:center;background:#16232b;padding:16px}#login form{width:min(400px,100%);background:var(--bg);border-radius:10px;padding:26px;margin:0}
+#login h1{font-size:30px}#carga{padding:40px 16px;text-align:center}#red{position:sticky;top:0;z-index:6;background:#e08e2a;color:#16232b;font-weight:700;padding-block:10px}button:disabled{opacity:.6;cursor:default}
+</style>
+<p id="carga">Abriendo…</p>
+<div id="login" hidden><form id="fl"><h1>Retiros entre sucursales</h1><label for="lu">Usuario<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label for="lp">Contraseña<input id="lp" type="password" autocomplete="current-password" required></label><p class="bad" id="le" role="alert"></p><button class="main">Entrar</button></form></div>
+<div id="app" hidden>
+<header><div class="w">
+<div class="top"><h1>Retiros entre sucursales</h1><div class="quien"><div><b id="usr"></b><button id="salir">Salir</button></div><label for="suc">Estoy en<select id="suc"></select></label></div></div>
+<nav aria-label="Secciones"><button data-tab="retiros">Retiros<span class="n" id="n1"></span></button><button data-tab="nuevo">Cargar venta</button><button data-tab="movs">Stock<span class="n" id="n2"></span></button></nav>
+</div></header>
+<div id="red" role="status" hidden><div class="w">Sin conexión. Lo que ves puede estar desactualizado: no entregues ni cargues hasta que vuelva.</div></div>
+<style>
+main{padding-block:24px 110px}main h2{font-size:28px;margin-bottom:6px}.sub{color:var(--soft);max-width:65ch}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-block:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+article{background:var(--card);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px}
+article h3{font-size:23px;overflow-wrap:anywhere}.row{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.st{font-weight:700;white-space:nowrap;border-radius:4px;padding:1px 9px;background:var(--field);border:1px solid var(--line);font-size:16px}
+.st.preparado{background:#2c4a5e;color:#fff}.st.entregado{background:#16232b;color:#fff}.st.pend{background:var(--amber);color:#16232b;border-color:var(--amber)}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-block:6px}li b{white-space:nowrap;flex:none}li span{overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.acts button{flex:1 1 130px}
+.bad{color:var(--bad);font-weight:700}.empty{padding:36px 18px;background:var(--card);border-radius:8px;margin-top:16px}
+.route{font:700 24px/1.2 Cambria,Caladea,serif;color:var(--steel)}
+details summary{cursor:pointer;color:var(--soft);min-height:32px}
+form{max-width:760px;display:grid;gap:16px;margin-top:18px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 90px 46px;gap:8px;margin-top:8px}.it button{padding:0}
+.cb{position:relative}.cb ul{position:absolute;z-index:5;left:0;top:100%;width:min(620px,calc(100vw - 32px));max-height:300px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px #0004}.cb li{display:block;padding:10px 12px;cursor:pointer}.cb li:first-child{border-top:0}.cb li[aria-selected=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--amber)}.cb li b{margin-right:6px}.cb .mas{color:var(--soft);cursor:default}
+dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));padding:22px}dialog::backdrop{background:#0009}
+dialog form{margin:14px 0 0}.q{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px;align-items:center;font-weight:400}.q input{margin:0}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));background:#2c4a5e;color:#fff;border-radius:8px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#toast button{background:#fff;color:#16232b;border:0}
+footer{color:var(--soft);font-size:16px;border-top:1px solid var(--line);padding-block:16px;margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+@media(max-width:480px){.it{grid-template-columns:minmax(0,1fr) 46px;margin-top:14px}.it .cb{grid-column:1/-1}.bar{grid-template-columns:minmax(0,1fr)}nav button{padding-inline:4px;font-size:17px}.top h1{font-size:30px}}
+</style>
+<main class="w">
+<section id="retiros">
+<div class="bar"><label for="ver">Ver<select id="ver"><option value="aca">Para entregar acá</option><option value="vend">Vendidos acá, retiran en otra</option><option value="cerr">Entregados y cancelados</option><option value="todo">Todos</option></select></label>
+<label for="bus">Buscar en todas las sucursales<input id="bus" type="search" placeholder="Factura o cliente"></label></div>
+<h2 id="rt" aria-live="polite"></h2><div class="grid" id="lista"></div></section>
+<section id="nuevo" hidden><h2>Cargar venta</h2><p class="sub">Factura <b id="fs"></b>. Se carga al facturar, cuando el cliente dice dónde retira.</p>
+<form id="fn"><div class="two"><label for="ff">N° de factura<input id="ff" required autocomplete="off"></label><label for="fc">Cliente<input id="fc" required autocomplete="off"></label></div>
+<div class="two"><label for="fr">Retira en<select id="fr" required></select></label><label for="fd">Fecha estimada<input id="fd" type="date" required></label><label for="fp">Pago<select id="fp"><option value="si">Pagada</option><option value="no">Debe saldo</option></select></label></div>
+<div><b>Materiales</b><p class="sub">Buscá por código, nombre o medida. Las pulgadas también sirven: ángulo 2 x 3/16.</p><p id="ce" class="bad" role="alert"></p><div id="its"></div><button type="button" id="mas" style="margin-top:8px">Agregar material</button></div>
+<p class="bad" id="fe" role="alert"></p><button class="main">Guardar</button></form></section>
+<section id="movs" hidden><div class="bar"><label for="md">Día<input id="md" type="date"></label>
+<label for="mv">Ver<select id="mv"><option value="mia">Los que carga mi sucursal</option><option value="todas">Todas las sucursales</option></select></label></div>
+<div class="row" style="flex-wrap:wrap"><h2 id="mt"></h2><button id="ctodo">Copiar resumen del día</button></div>
+<p class="sub">Los carga la sucursal que entregó. Corrección solo en el sistema: el material ya se lo llevó el cliente, no hay que mandarlo.</p>
+<div id="atr"></div><div class="grid" id="lm"></div><h2 style="margin-top:32px">Ya cargados ese día</h2><div class="grid" id="lc"></div></section>
+<footer><span>Buscar por cliente muestra los pendientes y los últimos 7 días. Para facturas anteriores, escribí el número completo.</span></footer>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><form id="df"></form></dialog>
+</div>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="undo">Deshacer</button></div>
+<script type="module" src="app.js"></script>
+<noscript>Esta app necesita JavaScript.</noscript>
+</body></html>
